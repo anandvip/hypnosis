@@ -1,1 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self-Hypnosis: A Practice Guide & Guided Session</title>
+<style>
+    :root {
+        --bg-gradient-start: #f5f7fa;
+        --bg-gradient-end: #c3cfe2;
+        --container-bg: #ffffff;
+        --text-color: #2c3e50;
+        --heading-color: #c1502e;
+        --accent-color: #e8a87c;
+        --border-color: #e0e0e0;
+        --shadow: rgba(0,0,0,0.1);
+        --intro-bg: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        --concept-bg: #f8f9fa;
+        --visual-bg: #e8f5e9;
+        --visual-border: #4caf50;
+        --insight-bg: #fff3e0;
+        --insight-border: #ff9800;
+        --definition-bg: #e3f2fd;
+        --definition-border: #2196f3;
+        --reflection-bg: #f3e5f5;
+        --reflection-border: #9c27b0;
+        --warning-bg: #ffebee;
+        --warning-border: #f44336;
+        --stage-bg: #0e1b2c;
+        --stage-text: #e9e4d8;
+        --stage-accent: #e8a87c;
+    }
+    [data-theme="dark"] {
+        --bg-gradient-start: #1a1a2e;
+        --bg-gradient-end: #16213e;
+        --container-bg: #0f3460;
+        --text-color: #e8e8e8;
+        --heading-color: #ff6b6b;
+        --accent-color: #ffa07a;
+        --border-color: #2d3748;
+        --shadow: rgba(0,0,0,0.3);
+        --intro-bg: linear-gradient(135deg, #4a4a4a 0%, #2d3748 100%);
+        --concept-bg: #1e2a3a;
+        --visual-bg: #1e3a2a;
+        --visual-border: #66bb6a;
+        --insight-bg: #3a2e1e;
+        --insight-border: #ffb74d;
+        --definition-bg: #1e2a3a;
+        --definition-border: #42a5f5;
+        --reflection-bg: #2e1e3a;
+        --reflection-border: #ba68c8;
+        --warning-bg: #3a1e1e;
+        --warning-border: #ef5350;
+        --stage-bg: #060d16;
+        --stage-text: #e9e4d8;
+        --stage-accent: #ffa07a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Georgia', serif;
+        line-height: 1.8;
+        color: var(--text-color);
+        background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+        padding: 20px;
+        transition: background 0.3s ease, color 0.3s ease;
+    }
+    .control-panel {
+        position: fixed; top: 20px; right: 20px;
+        background: var(--container-bg);
+        padding: 12px 15px; border-radius: 10px;
+        box-shadow: 0 5px 20px var(--shadow);
+        z-index: 1000;
+    }
+    .toggle-btn {
+        padding: 8px 16px;
+        border: 2px solid var(--accent-color);
+        background: var(--container-bg);
+        color: var(--text-color);
+        border-radius: 20px; cursor: pointer;
+        font-size: 14px; font-weight: 600;
+        font-family: 'Georgia', serif;
+        transition: all 0.3s ease;
+    }
+    .toggle-btn:hover { background: var(--accent-color); color: #fff; transform: translateY(-2px); }
+    .container {
+        max-width: 880px; margin: 0 auto;
+        background: var(--container-bg);
+        padding: 50px; border-radius: 15px;
+        box-shadow: 0 10px 40px var(--shadow);
+        margin-top: 70px;
+    }
+    h1 {
+        color: var(--heading-color);
+        font-size: 2.5em; line-height: 1.2;
+        text-align: center; margin-bottom: 8px;
+    }
+    .subtitle {
+        text-align: center; font-style: italic;
+        opacity: 0.75; margin-bottom: 40px; font-size: 1.05em;
+    }
+    h2 {
+        color: var(--heading-color);
+        font-size: 1.7em; margin: 45px 0 18px;
+        border-bottom: 2px solid var(--accent-color);
+        padding-bottom: 6px;
+    }
+    h3 { color: var(--heading-color); font-size: 1.2em; margin: 20px 0 10px; }
+    p { margin-bottom: 14px; }
+    .intro {
+        background: var(--intro-bg);
+        padding: 28px; border-radius: 12px;
+        margin-bottom: 30px; color: #2c3e50;
+    }
+    .card {
+        padding: 22px 26px; border-radius: 10px;
+        margin: 22px 0; border-left: 5px solid;
+    }
+    .concept { background: var(--concept-bg); border-color: var(--accent-color); }
+    .definition { background: var(--definition-bg); border-color: var(--definition-border); }
+    .insight { background: var(--insight-bg); border-color: var(--insight-border); }
+    .visual { background: var(--visual-bg); border-color: var(--visual-border); }
+    .reflection { background: var(--reflection-bg); border-color: var(--reflection-border); }
+    .warning { background: var(--warning-bg); border-color: var(--warning-border); }
+    .card .tag {
+        display: inline-block; font-size: 0.72em;
+        font-weight: bold; letter-spacing: 1.5px;
+        text-transform: uppercase; opacity: 0.65;
+        margin-bottom: 6px;
+    }
 
+    /* ---- Phase journey (the descent-and-return) ---- */
+    .journey { margin: 26px 0; }
+    .phase {
+        display: flex; align-items: flex-start; gap: 16px;
+        padding: 16px 20px; border-radius: 10px;
+        margin-bottom: 10px;
+        background: var(--concept-bg);
+        border: 1px solid var(--border-color);
+        transition: transform 0.2s ease;
+    }
+    .phase:hover { transform: translateX(6px); }
+    .phase .num {
+        flex-shrink: 0; width: 38px; height: 38px;
+        border-radius: 50%;
+        background: var(--heading-color); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: bold; font-size: 1.1em;
+    }
+    .phase:nth-child(1) { margin-left: 0; }
+    .phase:nth-child(2) { margin-left: 28px; }
+    .phase:nth-child(3) { margin-left: 56px; }
+    .phase:nth-child(4) { margin-left: 56px; }
+    .phase:nth-child(5) { margin-left: 0; border-style: dashed; }
+    .phase-label { font-weight: bold; color: var(--heading-color); }
+
+    /* ---- Recall checkpoints ---- */
+    .recall {
+        background: var(--reflection-bg);
+        border: 2px dashed var(--reflection-border);
+        border-radius: 10px; padding: 22px 26px; margin: 30px 0;
+    }
+    .recall .q { font-weight: bold; margin-bottom: 12px; }
+    .reveal-btn {
+        padding: 8px 18px; border: none; border-radius: 20px;
+        background: var(--reflection-border); color: #fff;
+        font-family: 'Georgia', serif; font-size: 0.95em;
+        cursor: pointer; transition: opacity 0.2s ease;
+    }
+    .reveal-btn:hover { opacity: 0.85; }
+    .answer { display: none; margin-top: 14px; padding-top: 12px;
+        border-top: 1px solid var(--reflection-border); }
+    .answer.show { display: block; animation: fade 0.4s ease; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ---- The interactive session player ---- */
+    .player {
+        background: var(--stage-bg);
+        border-radius: 16px;
+        padding: 0; margin: 30px 0;
+        overflow: hidden;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+    .player-head {
+        padding: 22px 28px 6px;
+        text-align: center; color: var(--stage-text);
+    }
+    .player-head h3 { color: var(--stage-accent); margin: 0 0 4px; }
+    .player-head p { color: var(--stage-text); opacity: 0.6; font-size: 0.9em; margin: 0; }
+    .track-picker {
+        display: flex; flex-wrap: wrap; gap: 10px;
+        justify-content: center; padding: 16px 28px 8px;
+    }
+    .track-btn {
+        padding: 9px 18px; border-radius: 22px;
+        border: 1.5px solid rgba(232,168,124,0.5);
+        background: transparent; color: var(--stage-text);
+        font-family: 'Georgia', serif; font-size: 0.92em;
+        cursor: pointer; transition: all 0.25s ease;
+    }
+    .track-btn:hover { border-color: var(--stage-accent); }
+    .track-btn.active {
+        background: var(--stage-accent); color: #0e1b2c;
+        border-color: var(--stage-accent); font-weight: bold;
+    }
+    .stage {
+        min-height: 360px;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        padding: 30px 36px 36px; text-align: center;
+        position: relative;
+    }
+    .phase-pill {
+        font-size: 0.7em; letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--stage-accent); opacity: 0.85;
+        margin-bottom: 18px; min-height: 1em;
+    }
+    .script-line {
+        color: var(--stage-text);
+        font-size: 1.35em; line-height: 1.7;
+        max-width: 520px; min-height: 130px;
+        display: flex; align-items: center;
+        transition: opacity 0.6s ease;
+    }
+    .script-line.fading { opacity: 0; }
+
+    /* breathing orb */
+    .orb-wrap { margin: 18px 0 6px; height: 150px;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center; }
+    .orb {
+        width: 70px; height: 70px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #ffd9b0, var(--stage-accent));
+        box-shadow: 0 0 40px rgba(232,168,124,0.55);
+    }
+    .orb.breathing { animation: breathe 11s ease-in-out infinite; }
+    @keyframes breathe {
+        0%   { transform: scale(1);   box-shadow: 0 0 30px rgba(232,168,124,0.4); }
+        36%  { transform: scale(2.3); box-shadow: 0 0 70px rgba(232,168,124,0.8); }
+        50%  { transform: scale(2.3); box-shadow: 0 0 70px rgba(232,168,124,0.8); }
+        95%  { transform: scale(1);   box-shadow: 0 0 30px rgba(232,168,124,0.4); }
+        100% { transform: scale(1);   box-shadow: 0 0 30px rgba(232,168,124,0.4); }
+    }
+    .breath-label {
+        margin-top: 14px; color: var(--stage-accent);
+        font-size: 0.95em; letter-spacing: 1px; min-height: 1.2em;
+    }
+    .breath-label span { animation: none; }
+    .orb.breathing ~ .breath-label .in  { animation: showIn 11s ease-in-out infinite; }
+    .orb.breathing ~ .breath-label .out { animation: showOut 11s ease-in-out infinite; }
+    @keyframes showIn  { 0%,4%{opacity:0} 8%,40%{opacity:1} 48%,100%{opacity:0} }
+    @keyframes showOut { 0%,48%{opacity:0} 54%,92%{opacity:1} 98%,100%{opacity:0} }
+    .breath-label .in, .breath-label .out { opacity: 0; }
+
+    /* countdown number */
+    .count-num {
+        font-size: 4em; color: var(--stage-accent);
+        font-weight: bold; line-height: 1; margin: 10px 0;
+        min-height: 1em;
+    }
+
+    .player-controls {
+        display: flex; gap: 12px; justify-content: center;
+        padding: 6px 28px 26px; flex-wrap: wrap;
+    }
+    .p-btn {
+        padding: 11px 26px; border-radius: 24px;
+        border: none; font-family: 'Georgia', serif;
+        font-size: 1em; cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .p-btn.primary { background: var(--stage-accent); color: #0e1b2c; font-weight: bold; }
+    .p-btn.ghost {
+        background: transparent; color: var(--stage-text);
+        border: 1.5px solid rgba(232,168,124,0.5);
+    }
+    .p-btn:hover { transform: translateY(-2px); }
+    .p-btn:disabled { opacity: 0.3; cursor: default; transform: none; }
+
+    .progress-track {
+        height: 4px; background: rgba(255,255,255,0.08);
+        margin: 0 28px; border-radius: 4px; overflow: hidden;
+    }
+    .progress-fill {
+        height: 100%; width: 0%;
+        background: var(--stage-accent);
+        transition: width 0.5s linear;
+    }
+    .pace-row {
+        text-align: center; color: var(--stage-text);
+        opacity: 0.55; font-size: 0.82em; padding: 0 28px 14px;
+    }
+    .pace-row button {
+        background: none; border: none; cursor: pointer;
+        color: var(--stage-accent); font-family: 'Georgia', serif;
+        font-size: 0.9em; text-decoration: underline;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+    th, td { border: 1px solid var(--border-color); padding: 10px 14px; text-align: left; font-size: 0.95em; }
+    th { background: var(--accent-color); color: #fff; }
+    .do { color: #2e7d32; font-weight: bold; }
+    .dont { color: #c62828; font-weight: bold; }
+    [data-theme="dark"] .do { color: #81c784; }
+    [data-theme="dark"] .dont { color: #ef9a9a; }
+    ul { margin: 10px 0 14px 26px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--heading-color); }
+
+    footer {
+        margin-top: 60px; padding-top: 26px;
+        border-top: 2px solid var(--border-color);
+        text-align: center; font-size: 0.66em;
+        line-height: 1.7; opacity: 0.72;
+    }
+    footer .timestamp { margin-top: 8px; font-family: 'Courier New', monospace; }
+    footer .why { max-width: 640px; margin: 0 auto; }
+
+    @media (max-width: 768px) {
+        body { padding: 10px; }
+        .container { padding: 28px; margin-top: 90px; }
+        h1 { font-size: 1.9em; }
+        .script-line { font-size: 1.15em; }
+        .phase:nth-child(2), .phase:nth-child(3), .phase:nth-child(4) { margin-left: 14px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="control-panel">
+    <button class="toggle-btn" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
+</div>
+
+<div class="container">
+
+    <h1>Self-Hypnosis</h1>
+    <p class="subtitle">A practice guide — and a working guided session you can run right now</p>
+
+    <div class="intro">
+        <p><strong>Start by clearing the myth.</strong> Hypnosis is not sleep, not unconsciousness, and not a surrender of control. It is a state of <em>focused attention with relaxed peripheral awareness</em>, in which the mind becomes more responsive to suggestion.</p>
+        <p>You enter shallow versions of it daily — absorbed in a book, or driving a familiar road and "arriving" with no memory of the journey. Self-hypnosis is simply the skill of entering that state <em>on purpose</em> and putting it to use. You can stop at any moment. You cannot get "stuck."</p>
+    </div>
+
+    <h2>The Five Phases of a Session</h2>
+    <p>Every self-hypnosis session — yours included — follows the same arc. Think of it as a <strong>descent into a quiet inner room, a piece of work done there, and a deliberate climb back out.</strong></p>
+
+    <div class="journey">
+        <div class="phase">
+            <div class="num">1</div>
+            <div><span class="phase-label">Preparation.</span> A quiet space, a comfortable position, and — crucially — a goal decided <em>in advance</em>. You never improvise the goal mid-trance.</div>
+        </div>
+        <div class="phase">
+            <div class="num">2</div>
+            <div><span class="phase-label">Induction.</span> A method to shift into the focused state: eye fixation, slow breathing, or progressive muscle relaxation.</div>
+        </div>
+        <div class="phase">
+            <div class="num">3</div>
+            <div><span class="phase-label">Deepening.</span> Intensifying the state — most often by counting down (10→1) while imagining a descent, each step "twice as relaxed."</div>
+        </div>
+        <div class="phase">
+            <div class="num">4</div>
+            <div><span class="phase-label">Suggestion.</span> The actual work: delivering your pre-written suggestions slowly, paired with vivid imagery.</div>
+        </div>
+        <div class="phase">
+            <div class="num">5</div>
+            <div><span class="phase-label">Emergence.</span> The climb back — counting up (1→5) to return fully alert, clear, and refreshed.</div>
+        </div>
+    </div>
+
+    <div class="card insight">
+        <span class="tag">The one principle that governs everything</span>
+        <h3>The Law of Reversed Effort</h3>
+        <p>Suggestions take hold through <strong>expectation and imagination</strong> — never through willpower. The harder you strain to <em>make</em> something happen, the more firmly it resists. You don't <em>force</em> relaxation; you <em>allow</em> it. This is the single most common reason a beginner's session fails: they try too hard.</p>
+        <p><em>Metaphor:</em> trying to fall asleep by sheer effort keeps you awake. Self-hypnosis works the same way — you set the conditions and step back, the way you'd let a held breath release rather than push the air out.</p>
+    </div>
+
+    <h2>Writing Suggestions That Actually Work</h2>
+    <p>Phase 4 lives or dies on the quality of the words you bring to it. Four rules:</p>
+
+    <table>
+        <tr><th>Rule</th><th class="do">Do</th><th class="dont">Avoid</th></tr>
+        <tr><td><strong>Positive</strong> — state the wanted outcome, not the unwanted one</td><td>"I breathe slowly and calmly."</td><td>"I will not panic."</td></tr>
+        <tr><td><strong>Present tense</strong> — phrase it as already true or unfolding now</td><td>"My focus settles easily on my work."</td><td>"One day I will be able to focus."</td></tr>
+        <tr><td><strong>Specific & sensory</strong> — give the mind something concrete to render</td><td>"My shoulders soften; warmth spreads down my arms."</td><td>"I feel better."</td></tr>
+        <tr><td><strong>Believable</strong> — move in increments the mind will accept</td><td>"Each day this choice feels a little more natural."</td><td>"I will never be tempted again."</td></tr>
+    </table>
+
+    <p>The mind quietly rejects a suggestion it finds absurd. A believable <em>direction of travel</em> ("becoming," "more and more," "easier each day") slips past that gate where an absolute claim ("never," "always," "instantly") gets refused.</p>
+
+    <div class="recall">
+        <div class="q">🧠 Recall checkpoint #1 — answer before revealing</div>
+        <p>Without scrolling up: name the <strong>five phases in order</strong>, and state what the <strong>Law of Reversed Effort</strong> warns against.</p>
+        <button class="reveal-btn" onclick="reveal('a1')">Reveal answer</button>
+        <div class="answer" id="a1">
+            <p><strong>Five phases:</strong> Preparation → Induction → Deepening → Suggestion → Emergence.</p>
+            <p><strong>Reversed effort:</strong> it warns against <em>straining</em> — trying to force the state or the outcome by willpower. Suggestion works through allowing and imagining, not effort. If you missed the descent-then-climb shape, picture it: phases 1–4 go down into the quiet room, phase 5 climbs back out.</p>
+        </div>
+    </div>
+
+    <h2>Run a Guided Session</h2>
+    <p>This is a real, working session — induction, deepening, your suggestion, and emergence — paced for you. Choose a goal, settle somewhere you won't be disturbed, and let the breathing orb set your rhythm. <strong>Don't drive or operate anything while running it.</strong></p>
+
+    <div class="player">
+        <div class="player-head">
+            <h3>Guided Practice</h3>
+            <p>Pick a goal track, then press Begin</p>
+        </div>
+
+        <div class="track-picker" id="trackPicker">
+            <button class="track-btn active" data-track="calm" onclick="pickTrack('calm')">Calm &amp; Stress Relief</button>
+            <button class="track-btn" data-track="focus" onclick="pickTrack('focus')">Focus</button>
+            <button class="track-btn" data-track="sleep" onclick="pickTrack('sleep')">Sleep</button>
+            <button class="track-btn" data-track="habit" onclick="pickTrack('habit')">Habit Change</button>
+        </div>
+
+        <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+
+        <div class="stage">
+            <div class="phase-pill" id="phasePill"></div>
+            <div class="orb-wrap" id="orbWrap" style="display:none;">
+                <div class="orb" id="orb"></div>
+                <div class="breath-label"><span class="in">breathe in…</span><span class="out">breathe out…</span></div>
+            </div>
+            <div class="count-num" id="countNum" style="display:none;"></div>
+            <div class="script-line" id="scriptLine">Choose a goal above. When you're ready and settled, press <strong>Begin</strong>.</div>
+        </div>
+
+        <div class="player-controls">
+            <button class="p-btn primary" id="beginBtn" onclick="beginSession()">Begin</button>
+            <button class="p-btn ghost" id="pauseBtn" onclick="togglePause()" disabled>Pause</button>
+            <button class="p-btn ghost" id="stopBtn" onclick="stopSession()" disabled>End early</button>
+        </div>
+        <div class="pace-row">
+            Pace: <button id="paceBtn" onclick="cyclePace()">Normal</button> &nbsp;·&nbsp; a slower pace deepens the state
+        </div>
+    </div>
+
+    <div class="card concept">
+        <span class="tag">About the four tracks</span>
+        <p>The five-phase structure never changes — only the <strong>Suggestion</strong> phase differs.</p>
+        <ul>
+            <li><strong>Calm</strong> — settling the nervous system; the most forgiving track to start with.</li>
+            <li><strong>Focus</strong> — single-pointed attention; suggestions rehearse the moment you sit down to work.</li>
+            <li><strong>Sleep</strong> — best run lying down, in bed, with no emergence count (you let yourself drift instead).</li>
+            <li><strong>Habit change</strong> — the suggestion here is a <em>template</em>. It works far better once you've written your own specific line. See the reflection below.</li>
+        </ul>
+    </div>
+
+    <div class="card warning">
+        <span class="tag">Safety — read once, then keep in mind</span>
+        <p>For everyday goals — relaxation, focus, sleep, mild habits — self-hypnosis is safe and self-administered. It is <strong>not</strong> a treatment for trauma, serious mental-health conditions, or unexplained physical pain; those call for a trained, regulated professional. Never practise it while driving or doing anything that needs your attention. If a session ever surfaces strong distress, simply open your eyes — you return immediately.</p>
+    </div>
+
+    <div class="card reflection">
+        <span class="tag">Your turn — write before you next practise</span>
+        <h3>Draft your own suggestion</h3>
+        <p>Take one goal that matters to you and run it through all four rules — positive, present-tense, specific &amp; sensory, believable. For a habit, the strongest frame is identity-and-direction:</p>
+        <p style="font-style:italic; padding-left:18px;">"I am becoming someone who ______. Each day the choice feels a little more natural, and I notice myself making it without strain."</p>
+        <p>Bring that line into the Suggestion phase next time, in place of the template.</p>
+    </div>
+
+    <div class="recall">
+        <div class="q">🧠 Recall checkpoint #2 — answer before revealing</div>
+        <p>Two questions: (a) Why is "I will never crave sugar again" a <em>weak</em> suggestion? (b) Which phase should you skip if you're using the Sleep track in bed, and why?</p>
+        <button class="reveal-btn" onclick="reveal('a2')">Reveal answer</button>
+        <div class="answer" id="a2">
+            <p><strong>(a)</strong> It breaks two rules at once. It's phrased <em>negatively</em> (names the unwanted thing — "crave sugar"), and it's an <em>absolute</em> ("never"), so it's not believable. The mind quietly refuses it. A better line moves in a believable direction: "Each day, healthy food appeals to me a little more."</p>
+            <p><strong>(b)</strong> <strong>Emergence.</strong> Its whole purpose is to bring you back fully alert — the opposite of what you want at bedtime. On the Sleep track you let the deepened, drowsy state carry you into actual sleep instead of counting back up.</p>
+        </div>
+    </div>
+
+    <h2>A Realistic First Week</h2>
+    <p>Self-hypnosis is a trained skill, not a switch. Most people feel only "pleasantly relaxed" the first few attempts and wonder if anything happened — that <em>is</em> the state; depth grows with repetition. Practise once daily, same time if you can, 10–15 minutes. Keep the Calm track until entering the state feels easy, then move to your real goal. Judge it over weeks, by changes in daily life — not by how dramatic any single session feels.</p>
+
+    <footer>
+        <p class="why">
+            This page was created as part of Vipul Anand's personal study library — an interactive
+            guide to self-hypnosis built around the five-phase session model, the Law of Reversed
+            Effort, and the craft of writing effective suggestions. It includes a working guided-session
+            player so the practice can be done, not merely read about. At the time of creation Vipul Anand
+            was exploring self-hypnosis as a deliberate, learnable technique for focused attention and
+            self-directed change — examining how suggestion, expectation, and imagination shape inner
+            experience, a thread connected to his wider interest in consciousness, belief systems, and
+            the mind's capacity to author its own states.
+        </p>
+        <p class="timestamp" id="stamp"></p>
+    </footer>
+
+</div>
+
+<script>
+/* ---------- theme ---------- */
+function toggleTheme(){
+    const r=document.documentElement;
+    const dark=r.getAttribute('data-theme')==='dark';
+    r.setAttribute('data-theme',dark?'light':'dark');
+    document.getElementById('themeBtn').textContent=dark?'🌙 Dark':'☀️ Light';
+}
+
+/* ---------- reveals ---------- */
+function reveal(id){
+    const el=document.getElementById(id);
+    el.classList.toggle('show');
+    event.target.textContent=el.classList.contains('show')?'Hide answer':'Reveal answer';
+}
+
+/* ---------- footer timestamp ---------- */
+(function(){
+    const d=new Date();
+    const months=['January','February','March','April','May','June','July',
+                   'August','September','October','November','December'];
+    const pad=n=>String(n).padStart(2,'0');
+    const stamp=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+
+                'T'+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+    document.getElementById('stamp').textContent=
+        'Created '+months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()+
+        '  ·  datetimestamp '+stamp+'  ·  repo: study-library/self-hypnosis-practice-guide.html';
+})();
+
+/* ---------- session player ---------- */
+const SUGGESTIONS={
+    calm:[
+        "With each slow breath, calm settles a little deeper into your body.",
+        "Your shoulders soften. Warmth spreads gently down your arms.",
+        "Your mind is quiet now — steady, unhurried, at ease.",
+        "This calm is yours. You will carry it with you into the rest of your day."
+    ],
+    focus:[
+        "Your attention is clear, and gathers easily to a single point.",
+        "Picture yourself sitting down to work. Your mind settles at once on the task in front of you.",
+        "Distracting thoughts drift past like clouds — you simply let them go, and return.",
+        "Each time you sit down to focus, this clear, single-pointed attention returns to you."
+    ],
+    sleep:[
+        "Your body grows heavy, warm, and wonderfully ready for rest.",
+        "Every muscle lets go. There is nothing at all you need to do now.",
+        "Your thoughts grow slower, softer, further apart.",
+        "You let yourself drift now — down, gently, into deep and natural sleep."
+    ],
+    habit:[
+        "You are becoming someone who makes this choice with ease.",
+        "Picture yourself in the moment of choosing — calm, certain, unhurried.",
+        "Each day, this better choice feels a little more natural to you.",
+        "You notice yourself choosing it, more and more, without effort or strain."
+    ]
+};
+
+let track='calm', pace=1, paused=false, running=false;
+let timerId=null, steps=[], idx=0;
+const PACES=[['Slower',1.4],['Normal',1.0],['Faster',0.78]];
+let paceI=1;
+
+function pickTrack(t){
+    if(running) return;
+    track=t;
+    document.querySelectorAll('.track-btn').forEach(b=>
+        b.classList.toggle('active', b.dataset.track===t));
+}
+function cyclePace(){
+    paceI=(paceI+1)%PACES.length;
+    pace=PACES[paceI][1];
+    document.getElementById('paceBtn').textContent=PACES[paceI][0];
+}
+
+/* build the full step list for the chosen track */
+function buildSteps(){
+    const s=[];
+    const line=(t,sec,p)=>s.push({type:'line',text:t,sec:sec,phase:p});
+    const num =(n,p)=>s.push({type:'count',n:n,sec:3,phase:p});
+
+    // INDUCTION
+    line("Settle in. Let your eyes rest on a single point ahead of you.",6,'Induction');
+    line("Let your eyelids grow heavy — and when they want to close, let them close.",7,'Induction');
+    line("Now follow the orb. Breathe in as it grows… breathe out as it shrinks.",7,'Induction');
+    line("With every out-breath, quietly say to yourself: deeper… and calmer.",10,'Induction');
+    line("There is nothing to do, and nowhere to be. Just the breath, and this quiet.",9,'Induction');
+
+    // DEEPENING
+    line("In a moment you'll walk down ten gentle steps. Each step takes you twice as deep.",8,'Deepening');
+    for(let n=10;n>=1;n--) num(n,'Deepening');
+    line("You are deeply relaxed now — quiet, settled, and open.",7,'Deepening');
+
+    // SUGGESTION
+    line("Let these words settle in. Don't try to make anything happen — simply allow them.",8,'Suggestion');
+    SUGGESTIONS[track].forEach(t=>{ line(t,9,'Suggestion'); });
+    line("Rest with that for a moment. Let it sink in, the way water sinks into earth.",9,'Suggestion');
+
+    // EMERGENCE  (skipped for sleep)
+    if(track==='sleep'){
+        line("There is no need to come back up. Let the quiet carry you down into sleep…",10,'Emergence');
+        line("Sleep well.",6,'Emergence');
+    } else {
+        line("In a moment you'll count up from one to five, and return fully alert.",7,'Emergence');
+        for(let n=1;n<=5;n++){
+            const tail=n===5?" — eyes open, wide awake, clear and refreshed.":
+                       n===4?" — almost back, energy returning.":"";
+            s.push({type:'count',n:n,sec:3,phase:'Emergence',label:tail});
+        }
+        line("The session is complete. Carry the calm with you.",6,'Emergence');
+    }
+    return s;
+}
+
+const orb=document.getElementById('orb');
+const orbWrap=document.getElementById('orbWrap');
+const countNum=document.getElementById('countNum');
+const scriptLine=document.getElementById('scriptLine');
+const phasePill=document.getElementById('phasePill');
+const progFill=document.getElementById('progFill');
+
+function beginSession(){
+    if(running) return;
+    running=true; paused=false; idx=0;
+    steps=buildSteps();
+    document.getElementById('beginBtn').disabled=true;
+    document.getElementById('pauseBtn').disabled=false;
+    document.getElementById('stopBtn').disabled=false;
+    document.getElementById('paceBtn').disabled=true;
+    orbWrap.style.display='flex';
+    orb.classList.add('breathing');
+    runStep();
+}
+
+function runStep(){
+    if(idx>=steps.length){ finish(); return; }
+    const st=steps[idx];
+    phasePill.textContent=st.phase;
+    progFill.style.width=Math.round((idx/steps.length)*100)+'%';
+
+    // breathing orb runs through induction/deepening/suggestion, calms at emergence
+    if(st.phase==='Emergence' && track!=='sleep') orb.classList.remove('breathing');
+
+    if(st.type==='count'){
+        countNum.style.display='block';
+        scriptLine.style.display=(st.label)?'flex':'none';
+        countNum.textContent=st.n;
+        scriptLine.textContent=st.label?('…'+st.label.trim()):'';
+    }else{
+        countNum.style.display='none';
+        scriptLine.style.display='flex';
+        scriptLine.classList.add('fading');
+        setTimeout(()=>{
+            scriptLine.textContent=st.text;
+            scriptLine.classList.remove('fading');
+        },300);
+    }
+    const ms=st.sec*1000*pace;
+    timerId=setTimeout(()=>{ idx++; runStep(); }, ms);
+}
+
+function togglePause(){
+    if(!running) return;
+    paused=!paused;
+    document.getElementById('pauseBtn').textContent=paused?'Resume':'Pause';
+    if(paused){
+        clearTimeout(timerId);
+        orb.style.animationPlayState='paused';
+    }else{
+        orb.style.animationPlayState='running';
+        const st=steps[idx];
+        timerId=setTimeout(()=>{ idx++; runStep(); }, (st?st.sec:4)*1000*pace*0.6);
+    }
+}
+
+function stopSession(){
+    clearTimeout(timerId);
+    resetPlayer();
+    phasePill.textContent='';
+    scriptLine.style.display='flex';
+    countNum.style.display='none';
+    orbWrap.style.display='none';
+    scriptLine.textContent="Session ended. Take a breath — you can begin again whenever you're ready.";
+}
+
+function finish(){
+    clearTimeout(timerId);
+    progFill.style.width='100%';
+    resetPlayer();
+    countNum.style.display='none';
+    scriptLine.style.display='flex';
+    if(track==='sleep'){
+        orbWrap.style.display='none';
+        scriptLine.textContent="Rest well. 🌙";
+        phasePill.textContent='';
+    }else{
+        orbWrap.style.display='none';
+        scriptLine.textContent="Welcome back. Notice how you feel — then carry that with you.";
+        phasePill.textContent='Complete';
+    }
+}
+
+function resetPlayer(){
+    running=false; paused=false;
+    orb.classList.remove('breathing');
+    orb.style.animationPlayState='running';
+    document.getElementById('beginBtn').disabled=false;
+    document.getElementById('pauseBtn').disabled=true;
+    document.getElementById('pauseBtn').textContent='Pause';
+    document.getElementById('stopBtn').disabled=true;
+    document.getElementById('paceBtn').disabled=false;
+}
+</script>
+
+</body>
+</html>
